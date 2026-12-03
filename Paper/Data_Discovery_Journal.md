@@ -47,3 +47,7 @@ My lecturer Andrew Shields advised looking at four models: logistic regression, 
 - scikit-learn (2026b) *1.11. Ensembles: gradient boosting, random forests, bagging, voting, stacking – scikit-learn 1.9.1 documentation*. Available at: https://scikit-learn.org/stable/modules/ensemble.html (Accessed: 3 December 2026).
 - scikit-learn (2026c) *DummyClassifier – scikit-learn 1.9.1 documentation*. Available at: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html (Accessed: 3 December 2026).
 - Towards Data Science (2020) *Decision tree and random forest – explained*. Available at: https://towardsdatascience.com/decision-tree-and-random-forest-explained-8d20ddabc9dd/ (Accessed: 3 December 2026).
+
+# Stacking 
+
+i went through the Scores of each model and found that to me it looked a bit better than guessing, so i thought if i can create a model that can predict from the resaults and after researching i found a technique called stacking using the scores from Liniear regression HistGradiient, and SVM to see if probabilities could be improves taking difrent models scores together
