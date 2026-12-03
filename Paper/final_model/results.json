@@ -1,0 +1,16 @@
+{
+  "created": "2026-12-03T18:07:20",
+  "scores": "5-fold out-of-fold predictions over all patients",
+  "patients": 69987,
+  "readmission_rate": 0.08980239187277637,
+  "threshold": 0.18120891269191788,
+  "contacted": 3738,
+  "share_contacted": 0.05340991898495435,
+  "readmissions_in_list": 964,
+  "readmissions_total": 6285,
+  "precision": 0.2578919208132691,
+  "recall": 0.15338106603023072,
+  "lift": 2.871771179309191,
+  "contacts_per_readmission_found": 3.8775933609958506,
+  "note": "Precision is measured against known outcomes. The scores do not show that a contact prevents a readmission."
+}
