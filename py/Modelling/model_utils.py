@@ -91,3 +91,24 @@ def save_results(rows, model, X_test, y_test):
     print(f"Saved {len(rows)} row(s) to {RESULTS_PATH.relative_to(ROOT)} "
           f"and scores to Results/{file_name}")
     return new.round(3)
+
+def make_ordinal_preprocessor(X, max_categories=30):
+    """For HistGradientBoosting: numeric columns stay as they are (the model handles
+    missing values). Categorical columns become integer codes. Rare categories are
+    grouped, so each column has at most `max_categories` codes."""
+    from sklearn.preprocessing import OrdinalEncoder
+    num_cols = X.select_dtypes(include="number").columns.tolist()
+    cat_cols = X.select_dtypes(exclude="number").columns.tolist()
+    cat_steps = [("impute", SimpleImputer(strategy="constant", fill_value="Missing")),
+                 ("ordinal", OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1,
+                                            max_categories=max_categories))]
+    prep = ColumnTransformer([("num", "passthrough", num_cols),
+                              ("cat", Pipeline(cat_steps), cat_cols)])
+    is_categorical = [False] * len(num_cols) + [True] * len(cat_cols)
+    return prep, is_categorical
+
+
+def top_features(names, values, n=15):
+    """Return the n largest values as a table (for feature importance)."""
+    return (pd.Series(values, index=names).sort_values(ascending=False)
+            .head(n).round(4).to_frame("importance"))
