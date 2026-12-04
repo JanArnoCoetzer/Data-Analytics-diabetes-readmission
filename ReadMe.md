@@ -100,3 +100,55 @@ To reproduce the paper's contact list, set `TARGET_PRECISION = 0.25` in the para
 | `sensitivity_targets.csv` | Test results for precision targets of 20%, 25%, 30% and 35% |
 
 The final report is `Coetzer_T00206990_CA2_Paper`
+
+Data-Analytics-diabetes-readmission/
+├── ReadMe.md
+├── Data/
+│   ├── DataMainTable/
+│   │   ├── diabetic_data.csv                  # raw data (never modified)
+│   │   ├── IDS_mapping.csv
+│   │   └── Data_Dictionary_and_Mapping_Guide.md
+│   ├── cleaned_diabetic_data.csv
+│   └── processed_diabetic_data.csv
+├── NoteBooks/
+│   ├── DataCheck.ipynb
+│   ├── VisitsVsReadmission.ipynb
+│   └── Models/
+│       ├── 1_Baseline.ipynb
+│       ├── 2_LogisticRegression.ipynb
+│       ├── 3_DecisionTree.ipynb
+│       ├── 4_RandomForest.ipynb
+│       ├── 5_SVM.ipynb
+│       ├── 6_HistGradientBoosting.ipynb
+│       ├── 7_Stacking.ipynb
+│       ├── 8_Comparison.ipynb
+│       ├── 9_ContactThreshold.ipynb
+│       └── 10_HistGradientBoostingThreshold.ipynb
+├── py/
+│   ├── DataPrep/
+│   │   ├── 1.clean_missing_and_categories.py
+│   │   ├── 2.remove_rows_and_columns.py
+│   │   └── Data_Preparation.md
+│   └── Modelling/
+│       └── model_utils.py
+├── Results/
+│   ├── model_results.csv
+│   ├── calibration_deciles.csv
+│   ├── sensitivity_targets.csv
+│   └── scores_*.csv                           # one per model (7 files)
+└── Paper/
+    ├── Coetzer_T00206990_CA2_Paper.docx
+    ├── Full_Report.md
+    ├── Data_Discovery_Journal.md
+    ├── Topic_Proposal.md
+    ├── figures/
+    │   ├── contact_threshold.png
+    │   ├── pr_curves.png
+    │   ├── rate_earlier_encounters.png
+    │   ├── rate_inpatient.png
+    │   └── recall_top_k.png
+    └── final_model/
+        ├── HistGradientBoostingThresholdModel.ipynb
+        ├── HistGradientBoostingThresholdDecision.csv
+        ├── precision_threshold.json
+        └── results.json
