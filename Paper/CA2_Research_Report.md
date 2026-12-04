@@ -160,26 +160,25 @@ A HistGradientBoosting model can rank diabetic patients by risk of early readmis
 
 [12] Khor et al., "Racial and ethnic bias in risk prediction models for colorectal cancer recurrence," 2023.
 
+
 ## Responsible AI Collaboration Statement
 
-I made the analysis and design decisions myself. I Perplexity Computer to assist for code, editing and formatting; a literature-search tool called Consensus for the race and gender literature.
+**Tools.** I used Perplexity (including Perplexity Computer) for code help, restructuring, editing and formatting, and the Consensus literature search tool for the race and gender references. I did not upload the data files. The dataset is public (CC BY 4.0) and has no direct identifiers.
 
-**Tasks.** I used AI for these tasks:
-- Assisting with writing and revising the model notebooks 1 to 10 in `NoteBooks/Models/`
-- converting the markdown paper to a PDF with a script for consensus to check for litriture errors and validating references
-- drafting Section 3.5 on race and gender, from literature search results
-- rewriting the text for consistent terms, shorter sentences and a list for the 31 predictors, following the ASD-STE100 writing rules
+**Tasks.** AI assisted me in four ways.
+- Notebooks 1 to 10 in `NoteBooks/Models/`: AI helped write and revise the code. I ran all of it myself.
+- Brief check and restructuring: on 4 December 2026 I asked an AI assistant to compare my repository with the assignment brief. It showed that I had misread the brief and had no single notebook covering the six CRISP-DM phases. I then asked Perplexity to split my final model notebook (`Paper/final_model/HistGradientBoostingThresholdModel.ipynb`) into the six phases and to add the markdown from my other notebooks.
+- Final improvements: I asked Perplexity to review the notebook and report against the marking rubric. It drafted the preparation log with row counts, a model comparison table, a confusion matrix, bootstrap intervals and subgroup tables for the notebook, and a shorter version of the report. I tested, edited and kept these changes.
+- Writing: AI helped me use consistent terms and shorter sentences, following the ASD-STE100 rules, and helped draft the section on race and gender from search results.
 
-**Model code.** AI heavily assisted notebooks 1 to 10. The final notebook, `HistGradientBoostingThresholdModel.ipynb` in `Paper/final_model/`, is 100% my own work. I wrote it myself, using the earlier notebooks as influence and structure. I ran all code myself. The final model's results, such as the contact list, come from that notebook.
+**Verification.** I restarted the kernel and ran the notebook from top to bottom. I compared the numbers in the report with `Results/model_results.csv`, `results.json` and the notebook output. I checked the cohort counts (101,766, 99,343, 69,990 and 69,987 rows) against `py/DataPrep/Data_Preparation.md`. I opened the sources I cite and checked each one.
 
-**Verification.** I checked each AI output against my project. The literature text said the paper excluded race and gender. That was wrong, because the model uses both as predictors (Section 3.3). I kept them in the model. I also checked that the file paths match my repository folders. I compared the numbers in the paper with my tables and notebook outputs. 
+**Rejected and corrected.**
+- The literature text said the paper excluded race and gender. This was wrong, because the model uses both, so I corrected it.
+- A draft gave the early-readmission rate as 11.2%. That is the raw-data rate. The cohort rate is 8.98%.
+- A draft said the threshold covers 5.3% of training patients. The correct figure is 4.5%.
+- Some references from the search tool were incomplete, so I replaced or removed them.
 
-**Rejected and corrected.** I made these corrections during drafting:
-- The early-readmission rate is 8.98% in the cohort, not 11.2% .
-- The threshold of 0.181 covers 4.5% of training patients, not 5.3%.
-- I left the precision, recall and accuracy columns out of the model table, because their cutoff was unclear.
+**My own judgement.** I chose the research question, the CRISP-DM approach, the cohort rules, HistGradientBoosting, the 25% precision target and the threshold method. I decided to keep race and gender as predictors, to state that the list is a prioritisation tool and not a screening tool, and to recommend a pilot. I wrote the reflection myself.
 
-**My own judgement.** I chose the research question, the CRISP-DM approach and the cohort rules. I chose HistGradientBoosting, the 25% precision target and the threshold method. I decided to keep race and gender as predictors and to report that I did not check subgroup performance.
-
-**Limits.** AI wrote part of the code that produced the model comparison results. I did not use AI to invent data. The references [7]–[12] came from search results.
-
+**What I learned.** AI is fast at structure, checklists and boilerplate code. It can write code that runs but applies the wrong rule, and text that sounds certain without evidence. I found that it also reads a brief only as well as I describe it, and I misread this one myself. I learned to check every number, claim and reference against my own outputs.
