@@ -1,9 +1,12 @@
 {
-  "created": "2026-12-03T18:07:20",
+  "created": "2026-12-04T15:25:45",
   "scores": "5-fold out-of-fold predictions over all patients",
   "patients": 69987,
   "readmission_rate": 0.08980239187277637,
+  "target_precision": 0.25,
   "threshold": 0.18120891269191788,
+  "threshold_source": "chosen in this script from TARGET_PRECISION (training out-of-fold scores)",
+  "share_contacted_train": 0.045,
   "contacted": 3738,
   "share_contacted": 0.05340991898495435,
   "readmissions_in_list": 964,
@@ -12,5 +15,24 @@
   "recall": 0.15338106603023072,
   "lift": 2.871771179309191,
   "contacts_per_readmission_found": 3.8775933609958506,
+  "risk_tiers": {
+    "high": "risk_score >= 0.1812 (contact list)",
+    "medium": "risk_score >= 0.0898 and below the threshold",
+    "low": "risk_score < 0.0898",
+    "by_tier": {
+      "High": {
+        "patients": 3738,
+        "readmission_rate": 0.2578919208132691
+      },
+      "Medium": {
+        "patients": 21528,
+        "readmission_rate": 0.11603493125232256
+      },
+      "Low": {
+        "patients": 44721,
+        "readmission_rate": 0.06312470651371839
+      }
+    }
+  },
   "note": "Precision is measured against known outcomes. The scores do not show that a contact prevents a readmission."
 }
