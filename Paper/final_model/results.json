@@ -1,50 +1,34 @@
 {
-  "created": "2026-12-04T15:39:24",
+  "run_date": "2026-12-04",
+  "seed": 42,
   "target_precision": 0.25,
   "threshold": 0.18120891269191788,
-  "threshold_source": "chosen in this notebook from TARGET_PRECISION (training out-of-fold scores)",
-  "share_contacted_train": 0.045,
   "test": {
     "patients": 13998,
     "contacted": 603,
     "precision": 0.29850746268656714,
     "recall": 0.1431980906921241,
     "lift": 3.3241905033306023,
-    "contacts_per_readmission_found": 3.35,
     "average_precision": 0.18442366564753865,
     "roc_auc": 0.6563689770063721
   },
   "all_patients_out_of_fold": {
-    "scores": "5-fold out-of-fold predictions over all patients",
-    "patients": 69987,
-    "readmission_rate": 0.08980239187277637,
     "contacted": 3738,
-    "share_contacted": 0.05340991898495435,
-    "readmissions_in_list": 964,
-    "readmissions_total": 6285,
     "precision": 0.2578919208132691,
-    "recall": 0.15338106603023072,
-    "lift": 2.871771179309191,
-    "contacts_per_readmission_found": 3.8775933609958506
+    "recall": 0.15338106603023072
   },
-  "risk_tiers": {
-    "high": "risk_score >= 0.1812 (contact list)",
-    "medium": "risk_score >= 0.0898 and below the threshold",
-    "low": "risk_score < 0.0898",
-    "by_tier": {
-      "High": {
-        "patients": 3738,
-        "readmission_rate": 0.2578919208132691
-      },
-      "Medium": {
-        "patients": 21528,
-        "readmission_rate": 0.11603493125232256
-      },
-      "Low": {
-        "patients": 44721,
-        "readmission_rate": 0.06312470651371839
-      }
+  "tiers": {
+    "High": {
+      "patients": 3738,
+      "readmission_rate": 0.2578919208132691
+    },
+    "Medium": {
+      "patients": 21528,
+      "readmission_rate": 0.11603493125232256
+    },
+    "Low": {
+      "patients": 44721,
+      "readmission_rate": 0.06312470651371839
     }
-  },
-  "note": "Precision is measured against known outcomes. The scores do not show that a contact prevents a readmission."
+  }
 }
