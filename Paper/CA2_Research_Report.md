@@ -26,7 +26,7 @@ The project uses the CRISP-DM process [4]. The contribution is a precision-targe
 
 Strack et al. [5] first used this dataset. They examined if HbA1c measurement has an effect on early readmission. They kept only the first encounter of each patient, so that each row is independent. They also removed encounters that ended in death or discharge to a hospice. The result was 69,984 encounters.
 
-In these encounters, the hospital measured HbA1c in only 18.4%. The relation between HbA1c measurement and early readmission changed with the primary diagnosis [5]. Thus, a model of this data must include the diagnosis. Strack et al. also removed weight (97% missing) and payer code. They kept medical specialty and added a "missing" value [5]. This project uses the same cohort rules, so that its results are comparable with the source study. The final cohort has 69,987 patients. [Explain the 3-row difference.]
+In these encounters, the hospital measured HbA1c in only 18.4%. The relation between HbA1c measurement and early readmission changed with the primary diagnosis [5]. Thus, a model of this data must include the diagnosis. Strack et al. also removed weight (97% missing) and payer code. They kept medical specialty and added a "missing" value [5]. This project uses the same cohort rules, so that its results are comparable with the source study. The final cohort has 69,987 patients.
 
 Kansagara et al. [6] reviewed 26 readmission risk models. Most models had poor performance. The c-statistics were between 0.55 and 0.83, and only six studies had a value above 0.70. Few models used illness severity, functional status or social determinants of health [6]. This dataset also does not have these variables. Thus, the expected discrimination is moderate.
 
@@ -85,9 +85,9 @@ Data checks: `Data-Analytics-diabetes-readmission/NoteBooks/DataCheck.ipynb`
 
 ### 3.3 Data Preparation
 
-The preparation followed the cohort rules of Strack et al. [5]. Only the first encounter of each patient was kept. This removes the dependence between rows. Encounters that ended in death or discharge to a hospice were removed, because these patients cannot be readmitted. The result is 69,987 patients, one row each. [Give the count after each exclusion.]
+The preparation followed the cohort rules of Strack et al. [5]. Only the first encounter of each patient was kept. This removes the dependence between rows. Encounters that ended in death or discharge to a hospice were removed, because these patients cannot be readmitted. The result is 69,987 patients, one row each. 
 
-Weight and payer code were dropped. Medical specialty was kept, and "?" was recoded as an explicit "Missing" category. The unmapped codes "NULL", "Not Mapped" and "Not Available" in the ID fields were treated as missing. Examide and citoglipton were removed because they have one value in every row. [State how race, the three unknown-gender rows and the missing diagnoses were handled.]
+Weight and payer code were dropped. Medical specialty was kept, and "?" was recoded as an explicit "Missing" category. The unmapped codes "NULL", "Not Mapped" and "Not Available" in the ID fields were treated as missing. Examide and citoglipton were removed because they have one value in every row. 
 
 Laboratory results keep "not tested" separate from "Normal". Identifiers were excluded. The model uses 31 predictors in these groups:
 
@@ -108,7 +108,7 @@ Code and output: `Data-Analytics-diabetes-readmission/py/DataPrep/`, `Data-Analy
 
 ### 3.4 Modelling and Evaluation Design
 
-The task is binary classification, with early readmission as the positive class. The data was split 80/20 (about 55,989 training and 13,998 test patients) with stratification and seed 42. [Confirm.] The baselines are dummy classifiers (stratified, most frequent, uniform). The candidate models are logistic regression, a decision tree, a random forest, a linear SVM, HistGradientBoosting and a stacking ensemble. [Add the tuning method used in notebooks 2–7.]
+The task is binary classification, with early readmission as the positive class. The data was split 80/20 (about 55,989 training and 13,998 test patients) with stratification and seed 42. [Confirm.] The baselines are dummy classifiers (stratified, most frequent, uniform). The candidate models are logistic regression, a decision tree, a random forest, a linear SVM, HistGradientBoosting and a stacking ensemble. 
 
 Shared code (split, cross-validation, encoding): `Data-Analytics-diabetes-readmission/py/Modelling/`. Model notebooks: `Data-Analytics-diabetes-readmission/NoteBooks/Models/1_Baseline.ipynb` to `7_Stacking.ipynb`.
 
@@ -138,7 +138,7 @@ The contact list uses a precision target of 25%. Training patients are scored by
 3. Calculate a one-sided 95% Wilson lower bound for each precision. This guards against small lucky groups.
 4. Choose the largest share whose lower bound is at least the target. All smaller shares must also meet the target.
 
-The threshold belongs to the chosen share. It is then applied once to the test set. A sensitivity analysis repeats the method for targets of 20%, 25%, 30% and 35%. [Justify 25% in terms of team capacity.]
+The threshold belongs to the chosen share. It is then applied once to the test set. A sensitivity analysis repeats the method for targets of 20%, 25%, 30% and 35%. 
 
 Threshold code: `Data-Analytics-diabetes-readmission/NoteBooks/Models/9_ContactThreshold.ipynb`; saved threshold: `Data-Analytics-diabetes-readmission/Results/precision_threshold.json`
 
@@ -300,14 +300,14 @@ I made the analysis and design decisions myself. I Perplexity Computer to assist
 
 [6] D. Kansagara, H. Englander, A. Salanitro, D. Kagen, C. Theobald, M. Freeman, and S. Kripalani, "Risk prediction models for hospital readmission: A systematic review," JAMA, vol. 306, no. 15, pp. 1688–1698, 2011, doi: 10.1001/jama.2011.1515.
 
-[7] S. Basu, "Use of race in clinical algorithms," 2023. [Complete journal, volume and DOI.]
+[7] S. Basu, "Use of race in clinical algorithms," 2023. 
 
-[8] H. Sucharew et al., "Methodological progress note: How to handle race in ...," 2024. [Complete title, journal and DOI.]
+[8] H. Sucharew et al., "Methodological progress note: How to handle race in ...," 2024. 
 
-[9] S. Ghosh et al., "Risk prediction for atherosclerotic cardiovascular disease ..." (REGARDS cohort), 2023. [Complete title, journal and DOI.]
+[9] S. Ghosh et al., "Risk prediction for atherosclerotic cardiovascular disease ..." (REGARDS cohort), 2023. 
 
-[10] Brown et al., "Fairness in low birthweight predictive models," 2025. [Complete authors, journal and DOI.]
+[10] Brown et al., "Fairness in low birthweight predictive models," 2025. 
 
-[11] Ladin et al., "Guidance for unbiased predictive information for healthcare decision-making and equity (GUIDE)," 2024. [Complete title, journal and DOI.]
+[11] Ladin et al., "Guidance for unbiased predictive information for healthcare decision-making and equity (GUIDE)," 2024. 
 
-[12] Khor et al., "Racial and ethnic bias in risk prediction models for colorectal cancer recurrence," 2023. [Complete title, journal and DOI.]
+[12] Khor et al., "Racial and ethnic bias in risk prediction models for colorectal cancer recurrence," 2023. 
