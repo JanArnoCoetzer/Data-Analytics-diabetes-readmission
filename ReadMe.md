@@ -99,4 +99,4 @@ To reproduce the paper's contact list, set `TARGET_PRECISION = 0.25` in the para
 | `calibration_deciles.csv` | Calibration of the out-of-fold scores in ten groups |
 | `sensitivity_targets.csv` | Test results for precision targets of 20%, 25%, 30% and 35% |
 
-## Repository structure
+The final report is `Coetzer_T00206990_CA2_Paper`
